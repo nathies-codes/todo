@@ -1,0 +1,57 @@
+<html>
+    <script>
+        let globalId = 1;
+
+        function markAsDone(todoID) {
+            const parent = document.getElementById(todoID)
+            parent.style.textDecoration = "line-through";
+            parent.style.color = "red";
+            parent.children[2].innerHTML = `DONE!`
+        }
+
+        function createChild(title, description, id) {
+            const child = document.createElement("div");
+
+            const title_child = document.createElement("div");
+            title_child.innerHTML = title;
+
+            const description_child = document.createElement("div");
+            description_child.innerHTML = description;
+
+            const button_child = document.createElement("button");
+            button_child.innerHTML = "Mark as done";
+
+            button_child.setAttribute("onclick", `markAsDone(${id})`);
+
+            child.appendChild(title_child);
+            child.appendChild(description_child);
+            child.appendChild(button_child);
+
+            child.setAttribute("id", id);
+
+            return child;
+        }
+
+        function addToDo() {
+            const addTodo_title = document.getElementById("title").value;
+            const addToDo_description = document.getElementById("description").value;
+
+            const container = document.getElementById("container");
+
+            container.appendChild(createChild(addTodo_title, addToDo_description, globalId++));
+        }
+    </script>
+    <div>
+        <input id="title" type="text" placeholder="Title">
+        <br></br>
+
+        <input id="description" type="text"  placeholder="Description">
+        <br></br>
+
+        <button id="createToDo" onclick="addToDo()">Add To Do</button>
+        <br></br>
+
+        <div id="container"></div>
+    </div>        
+    
+</html>
