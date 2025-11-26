@@ -1,4 +1,10 @@
 <html>
+    <body>
+        <div>
+        <div id="container"></div>
+        </div>     
+    </body>   
+
     <script>
         let globalId = 1;
 
@@ -32,26 +38,21 @@
             return child;
         }
 
-        function addToDo() {
-            const addTodo_title = document.getElementById("title").value;
-            const addToDo_description = document.getElementById("description").value;
+        function updateDOMAccordingToState(state) {
+            const parent = document.getElementById("container");
+            parent.innerHTML = "";
 
-            const container = document.getElementById("container");
-
-            container.appendChild(createChild(addTodo_title, addToDo_description, globalId++));
+            for (let i=0; i<state.length; i++){
+                const child = createChild(state[i].title, state[i].description, state[i].id);
+                parent.appendChild(child);
+            }
         }
+
+        window.setInterval(async function () {
+            const res = await fetch("http://localhost:4000/todos");
+            const json = await res.json();
+            updateDOMAccordingToState(json.todos)
+        }, 5000)
     </script>
-    <div>
-        <input id="title" type="text" placeholder="Title">
-        <br></br>
-
-        <input id="description" type="text"  placeholder="Description">
-        <br></br>
-
-        <button id="createToDo" onclick="addToDo()">Add To Do</button>
-        <br></br>
-
-        <div id="container"></div>
-    </div>        
     
 </html>
